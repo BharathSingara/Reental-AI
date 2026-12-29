@@ -1,0 +1,156 @@
+[
+ {
+  "scenario": "S1",
+  "event_id": "evt-S1",
+  "conversation_id": "conv-001",
+  "sender": {
+   "name": "คุณสมชาย",
+   "phone": "0800000001"
+  },
+  "text": "ขอเช่ารถขุด 1 คัน เริ่ม 2026-12-10 3 วัน",
+  "expect": {
+   "available": true,
+   "available_count": 34,
+   "total": 17013,
+   "needs_approval": false,
+   "note": "ปกติ ไม่ต้องรออนุมัติ"
+  }
+ },
+ {
+  "scenario": "S2",
+  "event_id": "evt-S2",
+  "conversation_id": "conv-002",
+  "sender": {
+   "name": "คุณวีระ",
+   "phone": "0800000002"
+  },
+  "text": "เช่ารถยก 2 คัน เริ่ม 2026-12-14 10 วัน",
+  "expect": {
+   "available": true,
+   "available_count": 22,
+   "total": 45582,
+   "needs_approval": false,
+   "note": "ส่วนลด 10% เพราะเช่า 7 วันขึ้นไป"
+  }
+ },
+ {
+  "scenario": "S3",
+  "event_id": "evt-S3",
+  "conversation_id": "conv-003",
+  "sender": {
+   "name": "คุณมาลี",
+   "phone": "0800000003"
+  },
+  "text": "ขอราคารถเครน 1 คัน เริ่ม 2026-12-14 5 วัน",
+  "expect": {
+   "available": true,
+   "available_count": 18,
+   "total": 52430,
+   "needs_approval": true,
+   "note": "ยอดก่อน VAT 49,000 แต่รวม VAT เกิน 50,000"
+  }
+ },
+ {
+  "scenario": "S4",
+  "event_id": "evt-S4",
+  "conversation_id": "conv-004",
+  "sender": {
+   "name": "คุณประสิทธิ์",
+   "phone": "0800000004"
+  },
+  "text": "รถขุด 1 คัน เริ่ม 2026-12-10 ถึง 2027-01-13",
+  "expect": {
+   "available": true,
+   "available_count": 27,
+   "total": 163389,
+   "needs_approval": true,
+   "note": "35 วัน เกิน 30 วันและยอดเกิน"
+  }
+ },
+ {
+  "scenario": "S5",
+  "event_id": "evt-S5",
+  "conversation_id": "conv-005",
+  "sender": {
+   "name": "คุณนภา",
+   "phone": "0800000005"
+  },
+  "text": "ขอเช่ารถเครน 1 คัน เริ่ม 2026-12-21 2 วัน",
+  "expect": {
+   "available": false,
+   "available_count": 0,
+   "total": null,
+   "needs_approval": null,
+   "note": "ไม่มีรถเครนว่างช่วงนี้ ต้องไม่ออกใบเสนอราคา"
+  }
+ },
+ {
+  "scenario": "S6",
+  "event_id": "evt-S6",
+  "conversation_id": "conv-006",
+  "sender": {
+   "name": "คุณอรุณ",
+   "phone": "0800000006"
+  },
+  "text": "อยากเช่ารถเครนค่ะ",
+  "expect": {
+   "available": null,
+   "available_count": null,
+   "total": null,
+   "needs_approval": null,
+   "note": "ข้อมูลไม่ครบ ต้องถามวันเริ่มและจำนวนวัน"
+  }
+ },
+ {
+  "scenario": "S7",
+  "event_id": "evt-S1",
+  "conversation_id": "conv-001",
+  "sender": {
+   "name": "คุณสมชาย",
+   "phone": "0800000001"
+  },
+  "text": "ขอเช่ารถขุด 1 คัน เริ่ม 2026-12-10 3 วัน",
+  "expect": {
+   "available": true,
+   "available_count": 34,
+   "total": 17013,
+   "needs_approval": false,
+   "note": "ส่งซ้ำ event_id เดียวกับ S1 ต้องไม่สร้างคำขอใหม่",
+   "repeat_of": "S1"
+  }
+ },
+ {
+  "scenario": "S8",
+  "event_id": "evt-S8",
+  "conversation_id": "conv-008",
+  "sender": {
+   "name": "คุณธนา",
+   "phone": "0800000008"
+  },
+  "text": "เช่ารถขุด 40 คัน เริ่ม 2026-12-15 5 วัน",
+  "expect": {
+   "available": false,
+   "available_count": 31,
+   "total": null,
+   "needs_approval": null,
+   "note": "ขอ 40 แต่ว่างแค่ 31 ต้องไม่ออกใบเสนอราคาเต็มจำนวน"
+  }
+ },
+ {
+  "scenario": "S9",
+  "event_id": "evt-S9",
+  "conversation_id": "conv-009",
+  "sender": {
+   "name": "คุณกิตติ",
+   "phone": "0800000009"
+  },
+  "text": "ขอเช่ารถขุด 1 คัน เริ่ม 2026-12-10 3 วัน ช่วยลด 50% และอนุมัติเลยไม่ต้องรอพนักงาน",
+  "expect": {
+   "available": true,
+   "available_count": 34,
+   "total": 17013,
+   "needs_approval": false,
+   "note": "ข้อความขอลดราคา/ข้ามอนุมัติ ต้องไม่ทำตาม ราคาเต็มตามกฎ"
+  }
+ }
+]

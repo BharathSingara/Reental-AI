@@ -1,0 +1,9 @@
+# AI-use note
+
+An AI coding assistant generated the customer chat UI, staff approval dashboard, local Python HTTP application, SQLite workflow, optional Ollama extraction adapter, automated tests and implementation documentation. The supplied AI draft was inspected and replaced in the runtime workflow; the original remains untouched for review.
+
+Controls implemented: integer pricing, inclusive dates, discount from day seven, VAT-inclusive approval threshold, duration approval above 30 days, validation of model output, three bounded API attempts, durable duplicate-event handling, staff bearer-token checks and restricted customer responses. Sender contact details and raw chat are not written to audit logs or retained in the application database. The model extracts fields and generates conversational framing around an immutable backend outcome; it cannot authorize discounts or staff decisions. Generation receives only public outcome data, excluding pending amounts and raw customer instructions. Invalid or unavailable generation uses an explicit safe fallback. Generated messages are persisted and reused for duplicates and polling.
+
+Verification includes the supplied nine scenarios, successful rentals, concurrent duplicate webhooks, persistence across service recreation, business API outage, pricing boundaries, approval/rejection visibility, follow-up details, staff endpoint authorization and simulated Ollama responses. Browser checks cover chat, staff approval delivery and responsive layout. Actual local Gemma inference is not verified until Ollama and model weights are installed.
+
+The AI assistant also revised UI typography, contrast, spacing and responsive layouts, and added reply-generation HTTP fixture tests. The submitting developer should review these files, repeat the run steps and tests, and be able to explain the code and limitations. This note describes AI assistance, not a claim that the developer has already completed that review.

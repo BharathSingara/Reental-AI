@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rentline · Equipment, arranged.</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="/" aria-label="Rentline home"><span class="brand-icon">r<span>↗</span></span>rentline<span class="brand-dot">.</span></a>
+  <div class="workspace-label">YOUR WORKSPACE</div>
+  <nav aria-label="Workspace"><button class="nav active" data-view="customer"><span>◌</span>Rental assistant<span class="nav-arrow">↗</span></button><button class="nav" data-view="staff"><span>▦</span>Staff workspace</button></nav>
+  <div class="sidebar-bottom"><div class="local-badge"><span class="dot"></span>LOCAL DEMO</div><p>Real workflows.<br>Simulated equipment.</p><div class="avatar-row"><span class="avatar">D</span><div>Demo workspace<small>Synthetic data only</small></div></div></div>
+</aside>
+<main>
+<header class="topbar"><div>Workspace <span>/</span> <strong id="breadcrumb">Rental assistant</strong></div><span class="environment"><span class="dot"></span> Local environment</span></header>
+<section id="customer-view" class="view">
+  <div class="page-heading"><div><div class="eyebrow">LESS ADMIN. MORE BUILDING.</div><h1>Equipment, arranged<span>.</span></h1><p>Tell us what your next project needs. We’ll handle the details.</p></div><span class="outline-label">YOUR RENTAL DESK ↗</span></div>
+  <div class="customer-grid">
+    <section class="chat-panel panel" aria-label="Rental conversation">
+      <div class="panel-heading"><div class="assistant-mark">✳</div><div><strong>Rental assistant</strong><small>Availability. Quotes. All in one conversation.</small></div><span class="online"><span class="dot"></span> Ready</span></div>
+      <div id="messages" class="messages" role="log" aria-live="polite"><div class="message assistant"><div class="message-icon">✳</div><div><div class="message-name">RENTLINE ASSISTANT</div><div class="bubble">Hello! Let’s get your next project moving.<br><br>What equipment do you need, when do you need it, and for how long?</div><div class="suggestions"><button data-prompt="I need 1 excavator starting {start} for 3 days">↗ Rent an excavator</button><button data-prompt="I need 1 crane starting {start} for 5 days">↗ Get a crane quote</button><button data-prompt="I need 2 forklifts starting {start} for 10 days">↗ Find a forklift</button></div></div></div></div>
+      <form id="chat-form" class="composer"><label class="sr-only" for="message">Your rental request</label><div class="input-row"><textarea id="message" rows="2" maxlength="4000" placeholder="Equipment, quantity, future start date (YYYY-MM-DD), duration" required></textarea><button id="send" class="send" type="submit" aria-label="Send request">↗</button></div><div class="composer-footer"><span>English & ไทย · Use YYYY-MM-DD dates</span><button id="new-chat" type="button">New conversation ↗</button></div></form>
+    </section>
+    <aside class="context-column">
+      <section class="fleet-card"><div class="eyebrow">BUILT FOR YOUR NEXT BIG THING</div><h2>The right machine.<br>The right moment.</h2><div class="machine-art" aria-hidden="true"><svg viewBox="0 0 300 160"><path d="M15 140H285" stroke="currentColor" opacity=".2"/><g fill="#d5ef6d" stroke="#243228" stroke-width="3" stroke-linejoin="round"><path d="M70 104h92v25H70z"/><rect x="55" y="122" width="127" height="25" rx="13" fill="#243228"/><path d="M86 104V64h43l20 40z"/><path d="M94 70h28l12 26H94z" fill="#52634a"/><path d="M148 102l26-75 18 1 30 66-12 8-29-48-18 57z"/><path d="M210 92l24 30 27-8 5 17-36 10-33-40z"/></g><g fill="#7d9161"><circle cx="72" cy="135" r="5"/><circle cx="94" cy="135" r="5"/><circle cx="116" cy="135" r="5"/><circle cx="138" cy="135" r="5"/><circle cx="160" cy="135" r="5"/></g></svg></div><div class="fleet-footer"><span>80 machines · 2 yards</span><span>↗</span></div></section>
+      <section class="panel how-card"><div class="section-label">FROM REQUEST TO READY</div><ol><li><span>01</span><div><strong>Tell us the plan</strong><p>Equipment, quantity and rental dates.</p></div></li><li><span>02</span><div><strong>We check the details</strong><p>Live availability and rule-based pricing.</p></div></li><li><span>03</span><div><strong>Your quote, ready</strong><p>Our team reviews larger requests.</p></div></li></ol></section>
+      <section class="trust-note"><span>◇</span><p><strong>A person when it matters.</strong><br>Quotes over ฿50,000 or rentals over 30 days are reviewed by our team.</p></section>
+    </aside>
+  </div>
+  <div class="page-footer"><span>QUOTATIONS, WITHOUT THE BACK-AND-FORTH.</span><span id="model-label">Powered by deterministic stub</span></div>
+</section>
+<section id="staff-view" class="view" hidden>
+  <div class="page-heading"><div><div class="eyebrow">A HUMAN IN THE LOOP</div><h1>Keep things moving<span>.</span></h1><p>Review rental quotations and follow every step of the workflow.</p></div><button id="refresh" class="secondary">Refresh ↻</button></div>
+  <form id="staff-login" class="panel login"><div><h2>Staff access</h2><p>Enter the staff token printed in your app terminal.</p></div><label class="sr-only" for="staff-token">Staff token</label><input id="staff-token" type="password" placeholder="Staff token" required autocomplete="off"><button class="primary">Unlock workspace ↗</button></form>
+  <div id="staff-content" hidden><div class="stats"><div class="panel stat"><span>REQUESTS RECEIVED</span><strong id="request-count">0</strong></div><div class="panel stat"><span>AWAITING YOUR REVIEW</span><strong id="pending-count">0</strong></div><div class="panel stat"><span>QUOTATIONS SENT</span><strong id="sent-count">0</strong></div></div>
+  <section class="panel table-panel"><div class="table-heading"><h2>Quotation desk</h2><span>Prices in Thai baht · VAT included</span></div><div class="table-scroll"><table><thead><tr><th>REFERENCE / EQUIPMENT</th><th>RENTAL PERIOD</th><th>TOTAL</th><th>STATUS</th><th>REVIEW</th></tr></thead><tbody id="quote-rows"></tbody></table></div><div id="empty-quotes" class="empty" hidden>No quotations yet. Send a rental request to get started.</div></section>
+  <section class="panel audit-panel"><div class="table-heading"><h2>Activity trail</h2><span>Latest 60 actions · Contact details excluded</span></div><div id="audit-list"></div></section></div>
+  <p id="staff-error" class="error" role="alert"></p>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+</body></html>
+
